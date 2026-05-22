@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CV Sinergi Logistik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Poppins',sans-serif;background:#fff;overflow-x:hidden;color:#333;}
+    .page{display:none;}
+    .page.active{display:block;}
+    .navbar{position:fixed;top:0;left:0;width:100%;z-index:999;background:rgba(255,255,255,0.96);backdrop-filter:blur(10px);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,0.08);}
+    .logo{display:flex;align-items:center;gap:12px;cursor:pointer;}
+    .logo img{height:52px;object-fit:contain;border-radius:6px;}
+    .logo-text h2{font-size:20px;font-weight:800;color:#111;line-height:1;}
+    .logo-text p{font-size:11px;color:#777;margin-top:3px;}
+    .menu{display:flex;gap:4px;align-items:center;}
+    .menu>a,.dropdown>a{text-decoration:none;color:#333;font-size:13.5px;font-weight:600;padding:8px 13px;border-radius:6px;transition:0.2s;cursor:pointer;}
+    .menu>a:hover,.dropdown>a:hover{color:#f57c00;background:#fff5ec;}
+    .menu>a.active-nav{color:#f57c00;background:#fff5ec;}
+    .dropdown{position:relative;}
+    .dropdown-menu{display:none;position:absolute;top:110%;left:0;background:#fff;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.12);min-width:260px;padding:8px 0;z-index:100;}
+    .dropdown:hover .dropdown-menu{display:block;}
+    .dropdown-menu a{display:block;padding:10px 20px;font-size:13px;color:#444;text-decoration:none;transition:0.2s;cursor:pointer;}
+    .dropdown-menu a:hover{background:#fff5ec;color:#f57c00;}
+    .dropdown-menu .menu-divider{height:1px;background:#f0f0f0;margin:6px 12px;}
+    .dropdown-menu .menu-section-label{padding:8px 20px 4px;font-size:11px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:1px;}
+    .lang-flags{display:flex;gap:7px;margin-left:8px;}
+    .lang-flags img{height:20px;width:30px;object-fit:cover;border-radius:3px;cursor:pointer;border:1px solid #ddd;}
+    .breadcrumb{background:#f7f8fa;padding:14px 8%;margin-top:82px;font-size:13px;color:#888;border-bottom:1px solid #eee;}
+    .breadcrumb a{color:#f57c00;text-decoration:none;cursor:pointer;}
+    .breadcrumb span{margin:0 6px;}
+    .hero-slider{position:relative;width:100%;height:100vh;overflow:hidden;}
+    .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:flex-start;}
+    .slide.active{opacity:1;}
+    .slide-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,0.65) 40%,rgba(0,0,0,0.15));}
+    .slide-content{position:relative;z-index:2;padding:0 8%;max-width:720px;color:#fff;margin-top:70px;}
+    .slide-content h1{font-size:55px;font-weight:800;line-height:1.2;text-transform:uppercase;text-shadow:0 3px 10px rgba(0,0,0,0.3);}
+    .slide-content h1 span{color:#f57c00;}
+    .slide-content a{margin-top:30px;display:inline-flex;align-items:center;gap:10px;padding:14px 34px;background:#f57c00;color:#fff;text-decoration:none;font-size:15px;font-weight:700;border-radius:8px;transition:0.3s;box-shadow:0 8px 20px rgba(245,124,0,0.35);}
+    .slide-content a:hover{background:#d96b00;transform:translateY(-2px);}
+    .slider-dots{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:5;}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.45);cursor:pointer;transition:0.3s;}
+    .dot.active{background:#f57c00;transform:scale(1.3);}
+    .section-head{text-align:center;margin-bottom:55px;}
+    .section-head h2{font-size:36px;font-weight:800;color:#111;}
+    .section-head h2 span{color:#f57c00;}
+    .section-head p{color:#666;margin-top:10px;font-size:15px;}
+    .section-head::after{content:'';display:block;width:55px;height:4px;background:#f57c00;margin:14px auto 0;border-radius:2px;}
+    .why-partner{padding:90px 8%;background:#fff;}
+    .partner-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;}
+    .partner-card{display:flex;gap:20px;align-items:flex-start;background:#fff;border:1.5px solid #ebebeb;padding:32px 28px;border-radius:16px;transition:0.35s;box-shadow:0 4px 16px rgba(0,0,0,0.05);}
+    .partner-card:hover{transform:translateY(-6px);box-shadow:0 14px 32px rgba(0,0,0,0.10);border-color:#f57c00;}
+    .partner-card-icon{flex-shrink:0;}
+    .partner-card-icon img{width:68px;height:68px;object-fit:contain;}
+    .partner-card-body h3{font-size:18px;font-weight:700;color:#111;margin-bottom:10px;}
+    .partner-card-body p{font-size:13.5px;color:#555;line-height:1.85;}
+    .partner-card-body p strong{color:#111;font-weight:600;}
+
+    /* ===== SERVICES SECTION — 6 CARD GRID ===== */
+    .services{padding:90px 8%;background:#f7f8fa;}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+    .service-card{border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.08);transition:0.35s;cursor:pointer;text-decoration:none;display:block;background:#fff;}
+    .service-card:hover{transform:translateY(-8px);box-shadow:0 16px 36px rgba(0,0,0,0.13);}
+    .service-card-img{width:100%;height:180px;object-fit:cover;display:block;}
+    .service-card-body{padding:22px;}
+    .service-card-body h3{font-size:16px;font-weight:700;color:#111;margin-bottom:8px;}
+    .service-card-body p{font-size:13px;color:#666;line-height:1.7;}
+    .service-card-body .read-more{margin-top:12px;display:inline-flex;align-items:center;gap:6px;color:#f57c00;font-weight:600;font-size:13px;}
+    .service-icon-badge{width:44px;height:44px;background:#fff5ec;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+    .service-icon-badge i{font-size:20px;color:#f57c00;}
+
+    .articles{padding:90px 8%;background:#fff;}
+    .articles-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;}
+    .articles-header h2{font-size:34px;font-weight:800;color:#111;}
+    .articles-header a{color:#f57c00;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:0.2s;}
+    .articles-header a:hover{color:#d96b00;gap:10px;}
+    .article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+    .article-card{border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.07);transition:0.3s;background:#fff;display:flex;flex-direction:column;}
+    .article-card:hover{transform:translateY(-6px);box-shadow:0 14px 32px rgba(0,0,0,0.12);}
+    .article-card img{width:100%;height:200px;object-fit:cover;display:block;}
+    .article-card-body{padding:22px;flex:1;display:flex;flex-direction:column;gap:8px;}
+    .article-meta{display:flex;align-items:center;justify-content:space-between;}
+    .article-date{font-size:12px;color:#999;display:flex;align-items:center;gap:5px;}
+    .article-tag{font-size:11px;font-weight:600;background:#fff5ec;color:#f57c00;padding:2px 10px;border-radius:20px;}
+    .article-card-body h3{font-size:15.5px;font-weight:700;color:#111;line-height:1.5;margin:0;flex:1;}
+    .btn-read-more{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;background:#f57c00;color:#fff;border:none;border-radius:8px;font-size:13.5px;font-weight:700;cursor:pointer;transition:0.3s;font-family:'Poppins',sans-serif;margin-top:6px;align-self:flex-start;}
+    .btn-read-more:hover{background:#d96b00;transform:translateX(3px);}
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity 0.3s,visibility 0.3s;}
+    .modal-overlay.show{opacity:1;visibility:visible;}
+    .modal-box{background:#fff;border-radius:18px;max-width:620px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,0.2);transform:translateY(30px);transition:transform 0.3s;}
+    .modal-overlay.show .modal-box{transform:translateY(0);}
+    .modal-img{width:100%;height:240px;object-fit:cover;display:block;border-radius:18px 18px 0 0;}
+    .modal-body{padding:28px;}
+    .modal-meta{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+    .modal-date{font-size:12px;color:#999;display:flex;align-items:center;gap:5px;}
+    .modal-tag{font-size:11px;font-weight:600;background:#fff5ec;color:#f57c00;padding:3px 12px;border-radius:20px;}
+    .modal-body h2{font-size:22px;font-weight:800;color:#111;line-height:1.4;margin-bottom:16px;}
+    .modal-body p{font-size:14.5px;color:#555;line-height:1.9;margin-bottom:12px;}
+    .modal-divider{height:1px;background:#eee;margin:20px 0;}
+    .modal-footer{display:flex;justify-content:space-between;align-items:center;}
+    .btn-modal-close{padding:10px 22px;border:1.5px solid #e0e0e0;background:transparent;color:#555;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:0.2s;}
+    .btn-modal-close:hover{background:#f5f5f5;}
+    .btn-modal-wa{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;background:#25d366;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;transition:0.3s;text-decoration:none;}
+    .btn-modal-wa:hover{background:#1da754;}
+    .tapa-banner{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);padding:75px 8%;display:flex;gap:60px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center;}
+    .tapa-left img{height:85px;filter:brightness(0) invert(1);opacity:0.85;}
+    .tapa-center{max-width:420px;}
+    .tapa-center h3{font-size:13px;font-weight:500;color:#aaa;text-transform:uppercase;letter-spacing:3px;}
+    .tapa-center h2{font-size:30px;font-weight:800;color:#fff;margin:10px 0;line-height:1.3;}
+    .tapa-right{max-width:400px;}
+    .tapa-right p{color:#ccc;font-size:14.5px;line-height:1.85;margin-bottom:22px;}
+    .tapa-right a{display:inline-block;padding:13px 32px;background:#f57c00;color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;border-radius:8px;transition:0.3s;cursor:pointer;}
+    .tapa-right a:hover{background:#d96b00;}
+    .inner-hero{width:100%;padding:80px 8% 60px;margin-top:82px;background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#fff;}
+    .inner-hero h1{font-size:42px;font-weight:800;margin-bottom:12px;}
+    .inner-hero p{font-size:16px;color:#ccc;max-width:650px;line-height:1.8;}
+    .inner-hero .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,124,0,0.2);border:1px solid rgba(245,124,0,0.4);color:#f57c00;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:16px;}
+    .inner-content{padding:70px 8%;background:#fff;}
+    .inner-content h2{font-size:28px;font-weight:800;color:#111;margin-bottom:18px;padding-top:30px;}
+    .inner-content h2:first-child{padding-top:0;}
+    .inner-content p{font-size:15px;color:#555;line-height:1.9;margin-bottom:18px;}
+    .inner-content img{width:100%;border-radius:14px;margin:20px 0;object-fit:cover;max-height:400px;}
+    .inner-content ol{margin:16px 0 20px 24px;}
+    .inner-content ol li{font-size:15px;color:#555;line-height:1.9;margin-bottom:8px;}
+    .vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:30px 0 50px;}
+    .vm-card{background:#fff;border:1.5px solid #ebebeb;border-radius:16px;padding:36px 30px;box-shadow:0 4px 16px rgba(0,0,0,0.06);}
+    .vm-card.vision{border-top:4px solid #f57c00;}
+    .vm-card.mission{border-top:4px solid #0f3460;}
+    .vm-card h3{font-size:22px;font-weight:800;color:#111;margin-bottom:16px;}
+    .vm-card p{font-size:14.5px;color:#555;line-height:1.85;}
+    .vm-card ol{margin:10px 0 0 18px;}
+    .vm-card ol li{font-size:14.5px;color:#555;line-height:1.85;margin-bottom:8px;}
+    .core-values{background:#f7f8fa;border-radius:16px;padding:36px 30px;margin:30px 0;border-left:5px solid #f57c00;}
+    .core-values h3{font-size:22px;font-weight:800;color:#111;margin-bottom:14px;}
+    .core-values p{font-size:14.5px;color:#555;line-height:1.9;}
+    .strength-item{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-bottom:70px;padding-bottom:70px;border-bottom:1px solid #eee;}
+    .strength-item:last-child{border-bottom:none;margin-bottom:0;}
+    .strength-item.reverse{direction:rtl;}
+    .strength-item.reverse>*{direction:ltr;}
+    .strength-img img{width:100%;border-radius:16px;object-fit:cover;max-height:340px;}
+    .strength-text h2{font-size:26px;font-weight:800;color:#111;margin-bottom:16px;}
+    .strength-text p{font-size:14.5px;color:#555;line-height:1.9;}
+    .industry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:40px 0;}
+    .industry-card{background:#fff;border:1.5px solid #ebebeb;border-radius:14px;padding:30px 20px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,0.06);transition:0.3s;}
+    .industry-card:hover{transform:translateY(-5px);border-color:#f57c00;box-shadow:0 10px 28px rgba(0,0,0,0.1);}
+    .industry-card img{width:70px;height:70px;object-fit:contain;margin-bottom:14px;}
+    .industry-card h4{font-size:15px;font-weight:700;color:#111;}
+    .cta-strip{background:linear-gradient(135deg,#1a1a2e,#0f3460);padding:60px 8%;text-align:center;color:#fff;}
+    .cta-strip h2{font-size:28px;font-weight:800;margin-bottom:10px;}
+    .cta-strip p{color:#ccc;font-size:15px;margin-bottom:28px;}
+    .cta-strip a{display:inline-block;padding:14px 36px;background:#f57c00;color:#fff;text-decoration:none;font-weight:700;font-size:15px;border-radius:8px;transition:0.3s;cursor:pointer;}
+    .cta-strip a:hover{background:#d96b00;}
+    .contact-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:50px;padding:70px 8%;background:#fff;}
+    .contact-info-box h2{font-size:28px;font-weight:800;color:#111;margin-bottom:24px;}
+    .info-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px;}
+    .info-item .icon{width:46px;height:46px;background:#fff5ec;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#f57c00;font-size:18px;flex-shrink:0;}
+    .info-item h4{font-size:14px;font-weight:700;color:#111;margin-bottom:4px;}
+    .info-item p{font-size:13.5px;color:#666;line-height:1.7;}
+    .contact-form-box{background:#f7f8fa;border-radius:16px;padding:40px;}
+    .contact-form-box h3{font-size:22px;font-weight:800;color:#111;margin-bottom:24px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+    .form-group{display:flex;flex-direction:column;margin-bottom:16px;}
+    .form-group label{font-size:13px;font-weight:600;color:#444;margin-bottom:7px;}
+    .form-group input,.form-group textarea,.form-group select{padding:12px 15px;border:1.5px solid #e0e0e0;border-radius:9px;font-size:14px;font-family:'Poppins',sans-serif;outline:none;background:#fff;transition:0.2s;}
+    .form-group input:focus,.form-group textarea:focus{border-color:#f57c00;}
+    .form-group textarea{resize:vertical;min-height:130px;}
+    .btn-send{background:#f57c00;color:#fff;border:none;padding:14px 36px;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;transition:0.3s;width:100%;font-family:'Poppins',sans-serif;}
+    .btn-send:hover{background:#d96b00;}
+    .map-wrap{margin-top:0;border-radius:16px;overflow:hidden;height:320px;}
+    .map-wrap iframe{width:100%;height:100%;border:none;}
+    footer{background:#0d0d1a;color:#aaa;padding:60px 8% 28px;}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:50px;padding-bottom:40px;border-bottom:1px solid #1e1e2e;}
+    .footer-brand img{height:46px;margin-bottom:16px;border-radius:5px;}
+    .footer-brand p{font-size:13px;line-height:1.8;color:#777;margin-bottom:14px;}
+    .contact-line{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#777;margin:7px 0;}
+    .contact-line i{color:#f57c00;width:14px;margin-top:3px;flex-shrink:0;}
+    .footer-col h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:16px;}
+    .footer-col a{display:block;font-size:13px;color:#777;text-decoration:none;margin-bottom:9px;transition:0.2s;cursor:pointer;}
+    .footer-col a:hover{color:#f57c00;}
+    .footer-bottom{padding-top:24px;text-align:center;font-size:13px;color:#444;}
+    .wa-float{position:fixed;bottom:28px;right:28px;z-index:998;background:#25d366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:25px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,0.2);animation:bounce 2.5s infinite;}
+    @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+
+    /* ===== SERVICE DETAIL PAGE STYLES ===== */
+    .service-hero-icon{width:80px;height:80px;background:rgba(245,124,0,0.15);border-radius:20px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+    .service-hero-icon i{font-size:38px;color:#f57c00;}
+    .feature-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:30px 0;}
+    .feature-item{display:flex;gap:14px;align-items:flex-start;background:#f7f8fa;border-radius:12px;padding:22px 20px;border-left:3px solid #f57c00;}
+    .feature-item i{font-size:22px;color:#f57c00;flex-shrink:0;margin-top:2px;}
+    .feature-item h4{font-size:15px;font-weight:700;color:#111;margin-bottom:6px;}
+    .feature-item p{font-size:13.5px;color:#666;line-height:1.7;}
+    .scope-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0;}
+    .scope-item{background:#fff;border:1.5px solid #ebebeb;border-radius:12px;padding:20px;text-align:center;transition:0.3s;}
+    .scope-item:hover{border-color:#f57c00;box-shadow:0 6px 20px rgba(245,124,0,0.1);}
+    .scope-item i{font-size:28px;color:#f57c00;margin-bottom:10px;display:block;}
+    .scope-item span{font-size:13.5px;font-weight:600;color:#333;}
+    .process-steps{counter-reset:step;margin:30px 0;}
+    .process-step{display:flex;gap:20px;align-items:flex-start;margin-bottom:24px;padding-bottom:24px;border-bottom:1px dashed #eee;}
+    .process-step:last-child{border-bottom:none;margin-bottom:0;}
+    .step-num{width:44px;height:44px;background:#f57c00;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;flex-shrink:0;}
+    .step-body h4{font-size:16px;font-weight:700;color:#111;margin-bottom:6px;}
+    .step-body p{font-size:14px;color:#666;line-height:1.7;}
+    .highlight-box{background:linear-gradient(135deg,#1a1a2e,#0f3460);border-radius:16px;padding:36px;color:#fff;margin:30px 0;}
+    .highlight-box h3{font-size:22px;font-weight:800;margin-bottom:12px;}
+    .highlight-box p{font-size:14.5px;color:#ccc;line-height:1.85;}
+    .highlight-box ul{margin:14px 0 0 18px;}
+    .highlight-box ul li{font-size:14.5px;color:#ccc;line-height:1.9;margin-bottom:6px;}
+
+    @media(max-width:992px){
+      .navbar{flex-wrap:wrap;gap:14px;}
+      .slide-content h1{font-size:38px;}
+      .partner-grid{grid-template-columns:1fr;}
+      .service-grid{grid-template-columns:repeat(2,1fr);}
+      .article-grid{grid-template-columns:1fr 1fr;}
+      .footer-grid{grid-template-columns:1fr 1fr;}
+      .tapa-banner{flex-direction:column;gap:30px;}
+      .vm-grid{grid-template-columns:1fr;}
+      .strength-item{grid-template-columns:1fr;gap:24px;}
+      .strength-item.reverse{direction:ltr;}
+      .industry-grid{grid-template-columns:repeat(2,1fr);}
+      .contact-layout{grid-template-columns:1fr;}
+      .feature-list{grid-template-columns:1fr;}
+      .scope-grid{grid-template-columns:repeat(2,1fr);}
+    }
+    @media(max-width:600px){
+      .slide-content h1{font-size:28px;}
+      .section-head h2,.articles-header h2{font-size:26px;}
+      .service-grid{grid-template-columns:1fr;}
+      .article-grid{grid-template-columns:1fr;}
+      .footer-grid{grid-template-columns:1fr;}
+      .menu{gap:3px;flex-wrap:wrap;justify-content:center;}
+      .inner-hero h1{font-size:28px;}
+      .form-row{grid-template-columns:1fr;}
+      .industry-grid{grid-template-columns:repeat(2,1fr);}
+      .articles-header{flex-direction:column;align-items:flex-start;gap:10px;}
+      .scope-grid{grid-template-columns:1fr 1fr;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo" onclick="showPage('home')">
+      <img src="gambar/logologistik.png" alt="Logo Sinergi">
+      <div class="logo-text">
+        <h2>SINERGI WAHANA LOGISTIK</h2>
+        <p>"Cepat,Tepat Bersinergi"</p>
+      </div>
+    </div>
+    <div class="menu">
+      <a onclick="showPage('home')" id="nav-home" class="active-nav">Beranda</a>
+      <div class="dropdown">
+        <a>Tentang Kami ▾</a>
+        <div class="dropdown-menu">
+          <a onclick="showPage('company')">Profil Perusahaan</a>
+          <a onclick="showPage('visi-misi')">Visi &amp; Misi</a>
+          <a onclick="showPage('keunggulan')">Keunggulan Kami</a>
+          <a onclick="showPage('industri')">Industri Utama</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a>Layanan Kami ▾</a>
+        <div class="dropdown-menu">
+          <div class="menu-section-label">Distribusi & Pengiriman</div>
+          <a onclick="showPage('trucking')"><i class="fa-solid fa-truck-fast" style="color:#f57c00;margin-right:8px"></i>Trucking &amp; Distribusi</a>
+          <a onclick="showPage('domestik')"><i class="fa-solid fa-box" style="color:#f57c00;margin-right:8px"></i>Jasa Pengiriman Domestik</a>
+          <div class="menu-divider"></div>
+          <div class="menu-section-label">Moda Transportasi</div>
+          <a onclick="showPage('laut')"><i class="fa-solid fa-ship" style="color:#f57c00;margin-right:8px"></i>Transportasi Laut</a>
+          <a onclick="showPage('udara')"><i class="fa-solid fa-plane" style="color:#f57c00;margin-right:8px"></i>Transportasi Udara</a>
+          <a onclick="showPage('darat')"><i class="fa-solid fa-road" style="color:#f57c00;margin-right:8px"></i>Transportasi Darat</a>
+          <div class="menu-divider"></div>
+          <div class="menu-section-label">Layanan Khusus</div>
+          <a onclick="showPage('warehousing')"><i class="fa-solid fa-warehouse" style="color:#f57c00;margin-right:8px"></i>Solusi Pergudangan</a>
+          <a onclick="showPage('proyek')"><i class="fa-solid fa-helmet-safety" style="color:#f57c00;margin-right:8px"></i>Manajemen Transportasi Proyek</a>
+          <a onclick="showPage('alatberat')"><i class="fa-solid fa-tractor" style="color:#f57c00;margin-right:8px"></i>Transportasi Alat Berat</a>
+        </div>
+      </div>
+      <a onclick="showPage('artikel')">Artikel &amp; Berita</a>
+      <a onclick="showPage('kontak')">Hubungi Kami</a>
+      <div class="lang-flags">
+        <img src="https://sinergitranslogistik.id/foto_galeri/indo.webp" alt="ID" title="Bahasa Indonesia">
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HALAMAN BERANDA ==================== -->
+  <div class="page active" id="page-home">
+    <section class="hero-slider">
+      <div class="slide active" style="background-image:url('gambar/bgawal.jpeg')">
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <h1>Layanan <span>Trucking</span><br>&amp; Distribusi<br>Terpercaya</h1>
+          <a href="file:///C:/Users/muhaj/Downloads/COMPANY%20PROFILE%20SINERGI%20WAHANA%20LOGISTIC%20IX.pdf_20260520_150358_0000.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i> Profil Perusahaan</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-partner">
+      <div class="section-head"><h2>Mengapa <span>Bermitra</span> dengan Kami?</h2></div>
+      <div class="partner-grid">
+        <div class="partner-card">
+          <div class="partner-card-icon"><img src="https://sinergitranslogistik.id/foto_video/1562995050_ddd.webp" alt="Keamanan"></div>
+          <div class="partner-card-body"><h3>Amankan dengan Percaya Diri</h3><p>Lindungi barang berharga Anda di setiap tahap proses logistik bersama <strong> Sinergi Wahana Logistik</strong>. Sistem keamanan canggih kami sesuai dengan <strong>standar TAPA</strong>, memastikan keamanan maksimal. <strong>Sistem Manajemen Gudang (WMS)</strong> dan pelacakan GPS kami memungkinkan pemantauan inventaris secara real-time.</p></div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-card-icon"><img src="https://sinergitranslogistik.id/foto_video/1034000687_svgviewer-png-output(1).webp" alt="Logistik Terpadu"></div>
+          <div class="partner-card-body"><h3>Logistik Terpadu</h3><p>Manfaatkan jaringan logistik terintegrasi global Sinergi Wahana Logistik yang luas dan nikmati solusi menyeluruh, termasuk pengiriman barang, bea cukai, dan layanan bisnis yang disesuaikan untuk kebutuhan Anda.</p></div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-card-icon"><img src="https://sinergitranslogistik.id/foto_video/64644233_svgviewer-png-output(2).png" alt="Cakupan Nasional"></div>
+          <div class="partner-card-body"><h3>Cakupan Nasional</h3><p>Dengan gudang-gudang yang berlokasi strategis di seluruh Indonesia, termasuk Pulau Jawa, <strong> Sinergi Wahana Logistik</strong> memastikan pengiriman Anda sampai ke setiap sudut negara secara efisien dan andal.</p></div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-card-icon"><img src="https://sinergitranslogistik.id/foto_video/446545500_svgviewer-png-output(1).png" alt="Profesional"></div>
+          <div class="partner-card-body"><h3>Profesional Berpengalaman</h3><p>Percayakan tim ahli logistik kami di <strong> Sinergi Wahana Logistik</strong>, yang didukung oleh lebih dari <strong>5 tahun pengalaman</strong> di industri ini, untuk menangani kargo berharga Anda dengan presisi dan dedikasi.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYANAN — 6 CARDS -->
+    <section class="services">
+      <div class="section-head">
+        <h2>Tingkatkan Efisiensi dan Keandalan<br>dengan <span>Layanan Logistik</span> Kami</h2>
+        <p>Solusi lengkap dari darat, laut, udara hingga pergudangan dan proyek khusus</p>
+      </div>
+      <div class="service-grid">
+        <div class="service-card" onclick="showPage('trucking')">
+          <img class="service-card-img" src="gambar/trucking.png" alt="Trucking">
+          <div class="service-card-body">
+            <div class="service-icon-badge"><i class="fa-solid fa-truck-fast"></i></div>
+            <h3>Trucking &amp; Distribusi</h3>
+            <p>Pengiriman cepat dan terpercaya untuk distribusi barang ke seluruh Indonesia dengan armada modern.</p>
+            <span class="read-more">Selengkapnya <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+        <div class="service-card" onclick="showPage('domestik')">
+          <img class="service-card-img" src="gambar/domestik.png" alt="Domestik">
+          <div class="service-card-body">
+            <div class="service-icon-badge"><i class="fa-solid fa-box"></i></div>
+            <h3>Jasa Pengiriman Domestik</h3>
+            <p>Layanan pengiriman domestik door-to-door yang menjangkau seluruh wilayah Indonesia dengan cepat.</p>
+            <span class="read-more">Selengkapnya <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+        <div class="service-card" onclick="showPage('laut')">
+          <img class="service-card-img" src="gambar/lauutt.png" alt="Laut">
+          <div class="service-card-body">
+            <div class="service-icon-badge"><i class="fa-solid fa-ship"></i></div>
+            <h3>Transportasi Laut</h3>
+            <p>Pengiriman kargo melalui jalur laut antar pulau di seluruh Nusantara dengan layanan FCL dan LCL.</p>
+            <span class="read-more">Selengkapnya <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+        <div class="service-card" onclick="showPage('udara')">
+          <img class="service-card-img" src="gambar/udara.png" alt="Udara">
+          <div class="service-card-body">
+            <div class="service-icon-badge"><i class="fa-solid fa-plane"></i></div>
+            <h3>Transportasi Udara</h3>
+            <p>Pengiriman udara cepat dan prioritas untuk kargo mendesak ke seluruh kota besar di Indonesia.</p>
+            <span class="read-more">Selengkapnya <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+        <div class="service-card" onclick="showPage('proyek')">
+          <img class="service-card-img" src="gambar/proyek.jpeg" alt="Proyek">
+          <div class="service-card-body">
+            <div class="service-icon-badge"><i class="fa-solid fa-helmet-safety"></i></div>
+            <h3>Manajemen Transportasi Proyek</h3>
+            <p>Solusi transportasi terintegrasi untuk proyek-proyek berskala besar dengan perencanaan rute khusus.</p>
+            <span class="read-more">Selengkapnya <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+        <div class="service-card" onclick="showPage('alatberat')">
+          <img class="service-card-img" src="gambar/alatberat.png" alt="Alat Berat">
+          <div class="service-card-body">
+            <div class="service-icon-badge"><i class="fa-solid fa-tractor"></i></div>
+            <h3>Transportasi Alat Berat</h3>
+            <p>Pengangkutan alat berat dengan kendaraan lowboy &amp; flatbed berstandar keselamatan tinggi.</p>
+            <span class="read-more">Selengkapnya <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION ARTIKEL BERANDA -->
+    <section class="articles">
+      <div class="articles-header">
+        <h2>Artikel &amp; Berita</h2>
+      </div>
+      <div class="article-grid" id="articleGridHome"></div>
+    </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PROFIL PERUSAHAAN ==================== -->
+  <div class="page" id="page-company">
+    <div class="breadcrumb"><a onclick="showPage('home')">Beranda</a><span>›</span>Tentang Kami<span>›</span>Profil Perusahaan</div>
+    <div class="inner-hero"><h1>Profil Perusahaan</h1><p>Mengenal lebih dekat  Sinergi Wahana Logistik Logistik — mitra logistik terpercaya Anda di seluruh Indonesia.</p></div>
+    <div class="inner-content">
+      <img src="https://static7.depositphotos.com/1194815/682/i/450/depositphotos_6827422-stock-photo-truck-and-containers.jpg" alt="Perusahaan">
+      <h2>Seamless Synergy, Reliable Logistics</h2>
+      <p> Sinergi Wahana Logistik adalah penyedia jasa logistik terpercaya yang menghadirkan solusi terintegrasi, aman, dan efisien untuk memenuhi kebutuhan distribusi berbagai sektor di seluruh Indonesia. Kami mengutamakan layanan yang andal melalui tim profesional berpengalaman, sistem manajemen modern, serta jaringan fasilitas transportasi dan pergudangan yang berlokasi di area-area strategis.</p>
+      <p>Dipandu oleh filosofi <strong>"Seamless Synergy, Reliable Logistics"</strong>, kami berkomitmen untuk menjadi mitra logistik yang mampu mengatasi tantangan kompleks, mendukung pertumbuhan bisnis, dan menciptakan nilai tambah bagi setiap klien yang kami layani.</p>
+      <h2>Solusi Logistik Fleksibel dan Tersesuaikan</h2>
+      <p>Di  Sinergi Wahana Logistik, kami memahami bahwa setiap klien memiliki kebutuhan logistik yang unik. Itulah mengapa kami menawarkan solusi transportasi dan distribusi yang fleksibel dan disesuaikan, dirancang khusus untuk mendukung operasional Anda secara efektif.</p>
+      <h2>Solusi Logistik Berbasis Keamanan</h2>
+      <p>Di  Sinergi Wahana Logistik, keselamatan dan keamanan adalah prioritas utama kami. Dengan standar operasional yang ketat dan penanganan profesional, kami sepenuhnya siap mengelola segala jenis pengiriman dengan penuh tanggung jawab.</p>
+    </div>
+    <div class="cta-strip"><h2>Siap Bermitra dengan Kami?</h2><p>Hubungi kami hari ini dan jadikan  Sinergi Wahana Logistik mitra logistik terpercaya Anda.</p><a onclick="showPage('kontak')">Hubungi Kami</a></div>
+  </div>
+
+  <!-- ==================== VISI & MISI ==================== -->
+  <div class="page" id="page-visi-misi">
+    <div class="breadcrumb"><a onclick="showPage('home')">Beranda</a><span>›</span>Tentang Kami<span>›</span>Visi &amp; Misi</div>
+    <div class="inner-hero"><h1>Visi &amp; Misi</h1><p>Landasan nilai dan arah strategis CV Sinergi Logistik dalam menghadirkan layanan distribusi dan transportasi yang profesional.</p></div>
+    <div class="inner-content">
+      <img src="https://indotamalogs.com/public/assets/img/mission/2.png" alt="Visi Misi">
+      <div class="vm-grid">
+        <div class="vm-card vision">
+          <h3><i class="fa-solid fa-eye" style="color:#f57c00;margin-right:10px"></i>Visi Kami</h3>
+          <p>Mendorong kesuksesan pelaku bisnis Indonesia di sektor Jasa Logistic &amp; Distribusi</p>
+        </div>
+        <div class="vm-card mission">
+          <h3><i class="fa-solid fa-bullseye" style="color:#0f3460;margin-right:10px"></i>Misi Kami</h3>
+          <ol>
+            <li>Selalu mencari terobosan solusi sistem logistik yang efisien dan efektif</li>
+            <li>Membangun hubungan kerja sama jangka panjang melalui pelayanan yang profesional dan terpercaya.</li>
+            <li>Mengoptimalkan sistem distribusi dengan dukungan teknologi dan manajemen operasional yang efektif.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="core-values">
+        <h3><i class="fa-solid fa-star" style="color:#f57c00;margin-right:10px"></i>Nilai-Nilai Inti Kami</h3>
+        <p>Di  Sinergi Wahana Logistik, kami menjunjung tinggi nilai integritas, profesionalisme, tanggung jawab, kerja sama, dan kepuasan pelanggan.</p>
+      </div>
+    </div>
+    <div class="cta-strip"><h2>Siap Bermitra dengan Kami?</h2><p>Hubungi kami sekarang dan jadikan  Sinergi Wahana Logistik sebagai mitra distribusi terpercaya Anda.</p><a onclick="showPage('kontak')">Hubungi Kami</a></div>
+  </div>
+
+  <!-- ==================== KEUNGGULAN ==================== -->
+  <div class="page" id="page-keunggulan">
+    <div class="breadcrumb"><a onclick="showPage('home')">Beranda</a><span>›</span>Tentang Kami<span>›</span>Keunggulan Kami</div>
+    <div class="inner-hero"><h1>Keunggulan Kami</h1><p>Inilah yang membuat  Sinergi Wahana Logistik menjadi pilihan utama mitra bisnis logistik di Indonesia.</p></div>
+    <div class="inner-content">
+      <div class="strength-item">
+        <div class="strength-img"><img src="https://indotamalogs.com/public/assets/img/strengths/1.png" alt="Keamanan"></div>
+        <div class="strength-text"><h2><i class="fa-solid fa-shield-halved" style="color:#f57c00;margin-right:10px"></i>Amankan dengan Percaya Diri</h2><p>Di  Sinergi Wahana Logistik, keamanan aset Anda adalah prioritas utama kami. Dengan sistem keamanan canggih dan kepatuhan terhadap standar TAPA, kami menerapkan tindakan pencegahan modern untuk melindungi barang berharga Anda di setiap tahap proses logistik.</p></div>
+      </div>
+      <div class="strength-item reverse">
+        <div class="strength-img"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"><img src="https://sinergitranslogistik.id/foto_album/60515737_5.webp" alt="Logistik 1" style="border-radius:12px;height:200px;object-fit:cover;"><img src="https://sinergitranslogistik.id/foto_album/74603131_2.webp" alt="Logistik 2" style="border-radius:12px;height:200px;object-fit:cover;"></div></div>
+        <div class="strength-text"><h2><i class="fa-solid fa-globe" style="color:#f57c00;margin-right:10px"></i>Logistik Terpadu</h2><p>Sederhanakan pengalaman logistik Anda dengan memanfaatkan jaringan logistik global kami yang luas. Ekosistem lengkap yang menghadirkan solusi end-to-end — mulai dari freight forwarding, customs clearance, hingga layanan bisnis yang disesuaikan secara lokal maupun global.</p></div>
+      </div>
+      <div class="strength-item">
+        <div class="strength-img" style="background:#f7f8fa;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:40px;"><i class="fa-solid fa-map-location-dot" style="font-size:100px;color:#f57c00;opacity:0.8;"></i></div>
+        <div class="strength-text"><h2><i class="fa-solid fa-location-dot" style="color:#f57c00;margin-right:10px"></i>Cakupan Nasional</h2><p>Nikmati cakupan nasional yang menjangkau setiap sudut kepulauan Indonesia. Dengan gudang dan saluran distribusi yang berlokasi strategis,  Sinergi Wahana Logistik mendekatkan klien dengan konsumennya.</p></div>
+      </div>
+      <div class="strength-item reverse">
+        <div class="strength-img"><img src="https://indotamalogs.com/public/assets/img/strengths/4.png" alt="Profesional"></div>
+        <div class="strength-text"><h2><i class="fa-solid fa-users" style="color:#f57c00;margin-right:10px"></i>Profesional Berpengalaman</h2><p>Percayakan kargo Anda kepada tim profesional kami yang sangat terampil dan berpengalaman. Dengan lebih dari <strong>14 tahun keahlian industri</strong>, tim kami menghadirkan presisi dan dedikasi yang tak tertandingi.</p></div>
+      </div>
+    </div>
+    <div class="cta-strip"><h2>Siap Bermitra dengan Kami?</h2><p>Hubungi kami hari ini dan jadikan  Sinergi Wahana Logistik mitra logistik terpercaya Anda.</p><a onclick="showPage('kontak')">Hubungi Kami</a></div>
+  </div>
+
+  <!-- ==================== INDUSTRI UTAMA ==================== -->
+  <div class="page" id="page-industri">
+    <div class="breadcrumb"><a onclick="showPage('home')">Beranda</a><span>›</span>Tentang Kami<span>›</span>Industri Utama</div>
+    <div class="inner-hero"><h1>Industri Utama</h1><p>CV Sinergi Logistik melayani berbagai sektor industri strategis di seluruh Indonesia.</p></div>
+    <div class="inner-content">
+      <h2>Mitra Logistik Terbaik</h2>
+      <p> Sinergi Wahana Logistik adalah mitra terpercaya Anda dalam logistik dan pergudangan, melayani berbagai sektor industri utama di seluruh Indonesia.</p>
+      <img src="https://indotamalogs.com/public/assets/img/key/1.png" alt="Industri">
+      <h2>Industri yang Kami Layani</h2>
+      <div class="industry-grid">
+        <div class="industry-card"><img src="https://indotamalogs.com/public/assets/img/serve/1.png" alt="Automotive"><h4>Otomotif</h4></div>
+        <div class="industry-card"><img src="https://indotamalogs.com/public/assets/img/serve/2.png" alt="Aerospace"><h4>Kedirgantaraan</h4></div>
+        <div class="industry-card"><img src="https://indotamalogs.com/public/assets/img/serve/3.png" alt="Chemical"><h4>Kimia</h4></div>
+        <div class="industry-card"><img src="https://indotamalogs.com/public/assets/img/serve/4.png" alt="Construction"><h4>Konstruksi</h4></div>
+        <div class="industry-card"><img src="https://indotamalogs.com/public/assets/img/serve/5.png" alt="Cosmetics"><h4>Kosmetik</h4></div>
+        <div class="industry-card"><img src="https://indotamalogs.com/public/assets/img/serve/6.png" alt="Electronics"><h4>Elektronik</h4></div>
+        <div class="industry-card"><img src="https://indotamalogs.com/public/assets/img/serve/7.png" alt="Food"><h4>Makanan &amp; Minuman</h4></div>
+        <div class="industry-card"><img src="https://indotamalogs.com/public/assets/img/serve/8.png" alt="Heavy Machinery"><h4>Alat Berat</h4></div>
+        <div class="industry-card"><img src="https://indotamalogs.com/public/assets/img/serve/9.png" alt="Plastic"><h4>Plastik &amp; Karet</h4></div>
+      </div>
+      <img src="https://indotamalogs.com/public/assets/img/key/2.png" alt="Sinergi dalam Aksi">
+    </div>
+    <div class="cta-strip"><h2>Siap Bermitra dengan Kami?</h2><p>Hubungi kami hari ini dan jadikan  Sinergi Wahana Logistik mitra logistik terpercaya Anda.</p><a onclick="showPage('kontak')">Hubungi Kami</a></div>
+  </div>
+
+  <!-- ==================== TRUCKING ==================== -->
+  <div class="page" id="page-trucking">
+    <div class="breadcrumb"><a onclick="showPage('home')">Beranda</a><span>›</span>Layanan Kami<span>›</span>Trucking &amp; Distribusi</div>
+    <div class="inner-hero">
+      <div class="service-hero-icon"><i class="fa-solid fa-truck-fast"></i></div>
+      <h1>Trucking &amp; Distribusi</h1>
+      <p>Layanan pengiriman darat cepat, andal, dan menjangkau seluruh penjuru Indonesia.</p>
+    </div>
+    <div class="inner-content">
+      <img src="gambar/trucking.png" alt="Trucking">
+      <h2>Solusi Trucking Profesional</h2>
+      <p> Sinergi Wahana Logistik menyediakan layanan trucking dan distribusi yang komprehensif dengan armada kendaraan modern yang terawat baik. Kami memastikan setiap pengiriman tiba tepat waktu dan dalam kondisi sempurna ke seluruh wilayah Indonesia.</p>
+      <div class="feature-list">
+        <div class="feature-item"><i class="fa-solid fa-truck"></i><div><h4>Armada Modern</h4><p>Kendaraan terawat dengan teknologi terkini untuk keandalan pengiriman maksimal di segala medan.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-map-location-dot"></i><div><h4>Pelacakan Real-Time</h4><p>Pantau posisi kargo Anda kapan saja dan di mana saja melalui sistem GPS terintegrasi kami.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-clock"></i><div><h4>Tepat Waktu</h4><p>Komitmen pengiriman on-time dengan SLA yang terukur dan terjamin untuk kepuasan Anda.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-shield"></i><div><h4>Keamanan Terjamin</h4><p>Standar keamanan TAPA untuk perlindungan kargo bernilai tinggi di setiap perjalanan.</p></div></div>
+      </div>
+      <h2>Jenis Armada Kami</h2>
+      <div class="scope-grid">
+        <div class="scope-item"><i class="fa-solid fa-truck-moving"></i><span>Truk Box</span></div>
+        <div class="scope-item"><i class="fa-solid fa-truck"></i><span>Truk Engkel</span></div>
+        <div class="scope-item"><i class="fa-solid fa-truck-ramp-box"></i><span>Truk Wing Box</span></div>
+        <div class="scope-item"><i class="fa-solid fa-trailer"></i><span>Trailer 20ft</span></div>
+        <div class="scope-item"><i class="fa-solid fa-truck-field"></i><span>Trailer 40ft</span></div>
+        <div class="scope-item"><i class="fa-solid fa-van-shuttle"></i><span>Pickup / Mini Truck</span></div>
+      </div>
+    </div>
+    <div class="cta-strip"><h2>Butuh Layanan Trucking?</h2><p>Hubungi kami sekarang untuk mendapatkan penawaran terbaik sesuai kebutuhan distribusi Anda.</p><a onclick="showPage('kontak')">Hubungi Kami</a></div>
+  </div>
+
+  <!-- ==================== DOMESTIK ==================== -->
+  <div class="page" id="page-domestik">
+    <div class="breadcrumb"><a onclick="showPage('home')">Beranda</a><span>›</span>Layanan Kami<span>›</span>Jasa Pengiriman Domestik</div>
+    <div class="inner-hero">
+      <div class="service-hero-icon"><i class="fa-solid fa-box"></i></div>
+      <h1>Jasa Pengiriman Domestik</h1>
+      <p>Layanan pengiriman door-to-door ke seluruh penjuru Indonesia dengan cepat, aman, dan terjangkau.</p>
+    </div>
+    <div class="inner-content">
+      <img src="gambar/domestik.png" alt="Domestik">
+      <h2>Pengiriman Domestik Terpercaya</h2>
+      <p> Sinergi Wahana Logistik menghadirkan layanan pengiriman domestik yang menjangkau seluruh kota dan kabupaten di Indonesia. Dengan jaringan distribusi yang kuat dan mitra pengiriman terpercaya di berbagai daerah, kami memastikan paket Anda sampai dalam kondisi terbaik.</p>
+      <p>Kami menawarkan layanan reguler, ekspres, maupun same-day delivery untuk wilayah-wilayah tertentu. Setiap pengiriman dilengkapi dengan nomor resi dan tracking real-time sehingga Anda dapat memantau status kiriman kapan pun.</p>
+      <div class="feature-list">
+        <div class="feature-item"><i class="fa-solid fa-house-chimney"></i><div><h4>Door-to-Door</h4><p>Penjemputan dari alamat pengirim langsung ke tangan penerima tanpa repot.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-magnifying-glass-location"></i><div><h4>Tracking Real-Time</h4><p>Nomor resi dan sistem tracking otomatis untuk memantau posisi kiriman Anda.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-file-shield"></i><div><h4>Asuransi Kargo</h4><p>Perlindungan asuransi untuk setiap kiriman berharga Anda dengan klaim mudah.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-headset"></i><div><h4>Customer Support 24/7</h4><p>Tim layanan pelanggan siap membantu Anda kapan saja melalui WhatsApp dan telepon.</p></div></div>
+      </div>
+      <h2>Cakupan Wilayah</h2>
+      <div class="scope-grid">
+        <div class="scope-item"><i class="fa-solid fa-location-dot"></i><span>Sulawesi</span></div>
+        <div class="scope-item"><i class="fa-solid fa-location-dot"></i><span>Pulau Jawa</span></div>
+        <div class="scope-item"><i class="fa-solid fa-location-dot"></i><span>Kalimantan</span></div>
+        <div class="scope-item"><i class="fa-solid fa-location-dot"></i><span>Sumatera</span></div>
+        <div class="scope-item"><i class="fa-solid fa-location-dot"></i><span>Papua</span></div>
+        <div class="scope-item"><i class="fa-solid fa-location-dot"></i><span>Nusa Tenggara</span></div>
+      </div>
+      <div class="highlight-box">
+        <h3><i class="fa-solid fa-star" style="color:#f57c00;margin-right:10px"></i>Keunggulan Pengiriman Domestik Kami</h3>
+        <ul>
+          <li>Estimasi waktu pengiriman yang akurat dan terukur</li>
+          <li>Penanganan khusus untuk barang fragile dan bernilai tinggi</li>
+          <li>Bukti tanda terima digital (e-POD) untuk setiap pengiriman</li>
+          <li>Tarif kompetitif dengan berbagai pilihan paket layanan</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta-strip"><h2>Kirim Paket ke Seluruh Indonesia?</h2><p>Percayakan pengiriman domestik Anda kepada CV Sinergi Logistik. Hubungi kami sekarang.</p><a onclick="showPage('kontak')">Hubungi Kami</a></div>
+  </div>
+
+  <!-- ==================== TRANSPORTASI LAUT ==================== -->
+  <div class="page" id="page-laut">
+    <div class="breadcrumb"><a onclick="showPage('home')">Beranda</a><span>›</span>Layanan Kami<span>›</span>Transportasi Laut</div>
+    <div class="inner-hero">
+      <div class="service-hero-icon"><i class="fa-solid fa-ship"></i></div>
+      <h1>Transportasi Laut</h1>
+      <p>Pengiriman kargo antar pulau melalui jalur laut dengan layanan FCL, LCL, dan ro-ro yang andal.</p>
+    </div>
+    <div class="inner-content">
+      <img src="gambar/laut.jpeg" alt="Laut">
+      <h2>Solusi Kargo Laut Terpadu</h2>
+      <p>Sebagai negara kepulauan terbesar di dunia, Indonesia sangat bergantung pada transportasi laut untuk distribusi barang antar pulau. CV Sinergi Logistik hadir dengan solusi pengiriman kargo laut yang komprehensif, menghubungkan berbagai pelabuhan strategis di seluruh Nusantara.</p>
+      <p>Kami bermitra dengan armada kapal terpercaya dan berpengalaman, memastikan kargo Anda — baik berupa kontainer, curah, maupun kendaraan — tiba dengan selamat dan tepat jadwal.</p>
+      <div class="feature-list">
+        <div class="feature-item"><i class="fa-solid fa-boxes-stacked"></i><div><h4>FCL (Full Container Load)</h4><p>Layanan kontainer penuh untuk pengiriman volume besar dengan efisiensi biaya optimal.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-box-open"></i><div><h4>LCL (Less Container Load)</h4><p>Solusi pengiriman parsial ideal untuk kargo kecil yang digabung dalam satu kontainer.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-ship"></i><div><h4>Ro-Ro (Roll-on/Roll-off)</h4><p>Pengiriman kendaraan dan alat berat menggunakan kapal Ro-Ro dengan prosedur aman.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-anchor"></i><div><h4>Jaringan Pelabuhan Luas</h4><p>Koneksi ke pelabuhan-pelabuhan utama di Jawa, Sulawesi, Kalimantan, Sumatera, dan Papua.</p></div></div>
+      </div>
+      <h2>Pelabuhan yang Kami Layani</h2>
+      <div class="scope-grid">
+        <div class="scope-item"><i class="fa-solid fa-anchor"></i><span>Makassar</span></div>
+        <div class="scope-item"><i class="fa-solid fa-anchor"></i><span>Surabaya</span></div>
+        <div class="scope-item"><i class="fa-solid fa-anchor"></i><span>Jakarta</span></div>
+        <div class="scope-item"><i class="fa-solid fa-anchor"></i><span>Balikpapan</span></div>
+        <div class="scope-item"><i class="fa-solid fa-anchor"></i><span>Belawan (Medan)</span></div>
+        <div class="scope-item"><i class="fa-solid fa-anchor"></i><span>Sorong</span></div>
+      </div>
+      <h2>Alur Proses Pengiriman Laut</h2>
+      <div class="process-steps">
+        <div class="process-step"><div class="step-num">1</div><div class="step-body"><h4>Konsultasi &amp; Quotasi</h4><p>Tim kami memberikan penawaran terbaik berdasarkan rute, volume, dan jenis kargo Anda.</p></div></div>
+        <div class="process-step"><div class="step-num">2</div><div class="step-body"><h4>Penjemputan &amp; Stuffing</h4><p>Kargo dijemput dari lokasi Anda dan dimasukkan ke kontainer sesuai standar keamanan.</p></div></div>
+        <div class="process-step"><div class="step-num">3</div><div class="step-body"><h4>Customs Clearance</h4><p>Kami menangani seluruh dokumen kepabeanan dan perizinan yang diperlukan.</p></div></div>
+        <div class="process-step"><div class="step-num">4</div><div class="step-body"><h4>Pengiriman &amp; Pelacakan</h4><p>Kargo diberangkatkan dan dapat dipantau secara real-time hingga tiba di tujuan.</p></div></div>
+        <div class="process-step"><div class="step-num">5</div><div class="step-body"><h4>Delivery ke Tujuan</h4><p>Kontainer dibongkar dan barang diantarkan langsung ke alamat tujuan Anda.</p></div></div>
+      </div>
+    </div>
+    <div class="cta-strip"><h2>Kirim Kargo Antar Pulau?</h2><p>Percayakan pengiriman laut Anda kepada CV Sinergi Logistik. Dapatkan penawaran terbaik sekarang.</p><a onclick="showPage('kontak')">Hubungi Kami</a></div>
+  </div>
+
+  <!-- ==================== TRANSPORTASI UDARA ==================== -->
+  <div class="page" id="page-udara">
+    <div class="breadcrumb"><a onclick="showPage('home')">Beranda</a><span>›</span>Layanan Kami<span>›</span>Transportasi Udara</div>
+    <div class="inner-hero">
+      <div class="service-hero-icon"><i class="fa-solid fa-plane"></i></div>
+      <h1>Transportasi Udara</h1>
+      <p>Pengiriman kargo via udara tercepat untuk kebutuhan mendesak ke seluruh kota di Indonesia.</p>
+    </div>
+    <div class="inner-content">
+      <img src="https://sinergitranslogistik.id/foto_banner/358103344_cca.webp" alt="Udara">
+      <h2>Kargo Udara: Cepat dan Terpercaya</h2>
+      <p>Ketika kecepatan adalah segalanya, layanan transportasi udara  Sinergi Wahana Logistik menjadi solusi terbaik Anda. Kami bermitra dengan maskapai kargo terkemuka di Indonesia untuk memastikan pengiriman dalam hitungan jam ke berbagai kota tujuan.</p>
+      <p>Layanan kami mencakup penanganan kargo khusus seperti produk farmasi, elektronik sensitif, dokumen penting, serta komoditas bernilai tinggi lainnya yang membutuhkan penanganan ekstra dan pengiriman ultra-cepat.</p>
+      <div class="feature-list">
+        <div class="feature-item"><i class="fa-solid fa-bolt"></i><div><h4>Same-Day &amp; Next-Day</h4><p>Pilihan layanan pengiriman di hari yang sama atau keesokan harinya untuk kebutuhan urgent.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-temperature-low"></i><div><h4>Cold Chain Cargo</h4><p>Penanganan kargo berpendingin untuk produk farmasi, makanan segar, dan bahan biologis.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-gem"></i><div><h4>Kargo Bernilai Tinggi</h4><p>Penanganan khusus dengan keamanan ekstra untuk barang-barang berharga dan sensitif.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-file-lines"></i><div><h4>Dokumen Lengkap</h4><p>Kami memastikan seluruh air waybill dan dokumen kargo udara terproses dengan benar.</p></div></div>
+      </div>
+      <h2>Bandara yang Kami Layani</h2>
+      <div class="scope-grid">
+        <div class="scope-item"><i class="fa-solid fa-plane-departure"></i><span>Makassar (UPG)</span></div>
+        <div class="scope-item"><i class="fa-solid fa-plane-departure"></i><span>Jakarta (CGK/HLP)</span></div>
+        <div class="scope-item"><i class="fa-solid fa-plane-departure"></i><span>Surabaya (SUB)</span></div>
+        <div class="scope-item"><i class="fa-solid fa-plane-departure"></i><span>Medan (KNO)</span></div>
+        <div class="scope-item"><i class="fa-solid fa-plane-departure"></i><span>Balikpapan (BPN)</span></div>
+        <div class="scope-item"><i class="fa-solid fa-plane-departure"></i><span>Manado (MDC)</span></div>
+      </div>
+      <div class="highlight-box">
+        <h3><i class="fa-solid fa-plane" style="color:#f57c00;margin-right:10px"></i>Keunggulan Layanan Udara Kami</h3>
+        <ul>
+          <li>Transit time tercepat: pengiriman dalam 1–2 hari ke seluruh Indonesia</li>
+          <li>Jaringan luas dengan mitra maskapai kargo terkemuka</li>
+          <li>Penanganan kargo khusus: hazardous, perishable, live animals</li>
+          <li>Monitoring status penerbangan dan kargo secara real-time</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta-strip"><h2>Butuh Pengiriman Ekspres?</h2><p>Layanan kargo udara kami siap mengirimkan barang Anda secepat mungkin. Hubungi kami sekarang.</p><a onclick="showPage('kontak')">Hubungi Kami</a></div>
+  </div>
+
+  <!-- ==================== TRANSPORTASI DARAT ==================== -->
+  <div class="page" id="page-darat">
+    <div class="breadcrumb"><a onclick="showPage('home')">Beranda</a><span>›</span>Layanan Kami<span>›</span>Transportasi Darat</div>
+    <div class="inner-hero">
+      <div class="service-hero-icon"><i class="fa-solid fa-road"></i></div>
+      <h1>Transportasi Darat</h1>
+      <p>Solusi distribusi darat yang handal dengan armada lengkap untuk menjangkau setiap titik tujuan.</p>
+    </div>
+    <div class="inner-content">
+      <img src="gambar/udara.png" alt="Darat">
+      <h2>Distribusi Darat yang Efisien</h2>
+      <p>Layanan transportasi darat  Sinergi Wahana Logistik dirancang untuk memenuhi kebutuhan distribusi barang dalam kota maupun antar kota. Dengan armada yang beragam — dari minibus, truk engkel, hingga trailer — kami mampu menangani berbagai jenis muatan dengan kapasitas bervariasi.</p>
+      <p>Didukung oleh pengemudi profesional berpengalaman dan sistem GPS tracking, setiap pengiriman darat kami dijamin aman, tepat waktu, dan transparan.</p>
+      <div class="feature-list">
+        <div class="feature-item"><i class="fa-solid fa-route"></i><div><h4>Perencanaan Rute Optimal</h4><p>Sistem perencanaan rute cerdas untuk efisiensi waktu dan bahan bakar di setiap perjalanan.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-user-tie"></i><div><h4>Pengemudi Profesional</h4><p>Pengemudi terlatih, bersertifikat, dan berpengalaman di berbagai rute nasional.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-satellite-dish"></i><div><h4>GPS &amp; Monitoring</h4><p>Pelacakan kendaraan 24 jam dengan laporan perjalanan lengkap untuk setiap trip.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-wrench"></i><div><h4>Perawatan Berkala</h4><p>Armada selalu dalam kondisi prima berkat program maintenance terjadwal ketat.</p></div></div>
+      </div>
+      <h2>Kapasitas Armada Darat</h2>
+      <div class="scope-grid">
+        <div class="scope-item"><i class="fa-solid fa-van-shuttle"></i><span>Pickup</span></div>
+        <div class="scope-item"><i class="fa-solid fa-truck"></i><span>Truk Engkel</span></div>
+        <div class="scope-item"><i class="fa-solid fa-truck-moving"></i><span>Truk CDD</span></div>
+        <div class="scope-item"><i class="fa-solid fa-truck-ramp-box"></i><span>Wing Box </span></div>
+        <div class="scope-item"><i class="fa-solid fa-trailer"></i><span>Tronton</span></div>
+        <div class="scope-item"><i class="fa-solid fa-truck-field"></i><span>Trailer</span></div>
+      </div>
+    </div>
+    <div class="cta-strip"><h2>Butuh Armada Darat?</h2><p>Hubungi kami untuk mendapatkan solusi transportasi darat terbaik sesuai kebutuhan bisnis Anda.</p><a onclick="showPage('kontak')">Hubungi Kami</a></div>
+  </div>
+
+  <!-- ==================== WAREHOUSING ==================== -->
+  <div class="page" id="page-warehousing">
+    <div class="breadcrumb"><a onclick="showPage('home')">Beranda</a><span>›</span>Layanan Kami<span>›</span>Solusi Pergudangan</div>
+    <div class="inner-hero">
+      <div class="service-hero-icon"><i class="fa-solid fa-warehouse"></i></div>
+      <h1>Solusi Pergudangan</h1>
+      <p>Fasilitas gudang modern dengan sistem manajemen terpadu untuk efisiensi penyimpanan optimal.</p>
+    </div>
+    <div class="inner-content">
+      <img src="https://sinergitranslogistik.id/foto_berita/1670265550_warehousing-solutions-first-line-software-scaled-1.webp" alt="Warehousing">
+      <h2>Pergudangan Berstandar Tinggi</h2>
+      <p>Fasilitas pergudangan  Sinergi Wahana Logistik dirancang untuk memenuhi kebutuhan penyimpanan berbagai jenis industri. Dengan sistem WMS terintegrasi, kami menjamin pengelolaan inventaris yang akurat, efisien, dan transparan.</p>
+      <div class="feature-list">
+        <div class="feature-item"><i class="fa-solid fa-warehouse"></i><div><h4>WMS Terintegrasi</h4><p>Sistem manajemen gudang digital untuk kontrol inventaris real-time yang akurat.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-temperature-half"></i><div><h4>Kontrol Suhu</h4><p>Fasilitas penyimpanan berpendingin untuk produk yang membutuhkan suhu tertentu.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-camera"></i><div><h4>CCTV 24 Jam</h4><p>Pengawasan keamanan penuh sepanjang waktu untuk perlindungan aset Anda.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-barcode"></i><div><h4>Sistem Barcode</h4><p>Pelacakan barang akurat dengan teknologi barcode dan RFID terkini.</p></div></div>
+      </div>
+    </div>
+    <div class="cta-strip"><h2>Butuh Solusi Pergudangan?</h2><p>Konsultasikan kebutuhan pergudangan bisnis Anda bersama tim ahli kami.</p><a onclick="showPage('kontak')">Hubungi Kami</a></div>
+  </div>
+
+  <!-- ==================== MANAJEMEN TRANSPORTASI PROYEK ==================== -->
+  <div class="page" id="page-proyek">
+    <div class="breadcrumb"><a onclick="showPage('home')">Beranda</a><span>›</span>Layanan Kami<span>›</span>Manajemen Transportasi Proyek</div>
+    <div class="inner-hero">
+      <div class="service-hero-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+      <h1>Manajemen Transportasi Proyek</h1>
+      <p>Solusi logistik proyek terintegrasi untuk mendukung keberhasilan proyek infrastruktur dan industri berskala besar.</p>
+    </div>
+    <div class="inner-content">
+      <img src="gambar/proyek.jpeg alt="Proyek">
+      <h2>Mitra Transportasi Proyek Berskala Besar</h2>
+      <p>Proyek-proyek infrastruktur, energi, pertambangan, dan konstruksi memerlukan dukungan logistik yang terencana, presisi, dan dapat diandalkan.  Sinergi Wahana Logistik hadir sebagai mitra transportasi proyek yang berpengalaman, mampu menangani kebutuhan pengiriman material, peralatan, dan suplai proyek dengan skala besar sekalipun.</p>
+      <p>Kami menyediakan layanan manajemen transportasi proyek end-to-end — dari perencanaan, koordinasi multi-moda, hingga eksekusi di lapangan — dengan tim khusus yang berdedikasi untuk setiap proyek Anda.</p>
+      <div class="feature-list">
+        <div class="feature-item"><i class="fa-solid fa-clipboard-list"></i><div><h4>Perencanaan Logistik Proyek</h4><p>Penyusunan rencana transportasi komprehensif sejak awal proyek hingga commissioning.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-network-wired"></i><div><h4>Koordinasi Multi-Moda</h4><p>Integrasi pengiriman via darat, laut, dan udara dalam satu sistem manajemen terpadu.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-chart-line"></i><div><h4>Monitoring &amp; Pelaporan</h4><p>Dashboard pemantauan real-time dan laporan kemajuan logistik proyek secara berkala.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-users-gear"></i><div><h4>Tim Dedikasi Proyek</h4><p>Tim project manager logistik khusus yang berfokus penuh pada kebutuhan proyek Anda.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-file-contract"></i><div><h4>Customs &amp; Perizinan</h4><p>Pengurusan dokumen kepabeanan, STTPP, dan izin angkut khusus untuk material proyek.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-shield-halved"></i><div><h4>Risk Management</h4><p>Identifikasi dan mitigasi risiko logistik proyek untuk memastikan kelancaran operasional.</p></div></div>
+      </div>
+      <h2>Sektor Proyek yang Kami Tangani</h2>
+      <div class="scope-grid">
+        <div class="scope-item"><i class="fa-solid fa-tower-broadcast"></i><span>Energi &amp; PLTU</span></div>
+        <div class="scope-item"><i class="fa-solid fa-hard-hat"></i><span>Konstruksi</span></div>
+        <div class="scope-item"><i class="fa-solid fa-mountain"></i><span>Pertambangan</span></div>
+        <div class="scope-item"><i class="fa-solid fa-industry"></i><span>Manufaktur</span></div>
+        <div class="scope-item"><i class="fa-solid fa-oil-well"></i><span>Migas &amp; Petrokimia</span></div>
+        <div class="scope-item"><i class="fa-solid fa-bridge"></i><span>Infrastruktur</span></div>
+      </div>
+      <h2>Alur Pengelolaan Transportasi Proyek</h2>
+      <div class="process-steps">
+        <div class="process-step"><div class="step-num">1</div><div class="step-body"><h4>Kick-Off &amp; Site Survey</h4><p>Pertemuan awal bersama tim proyek untuk memahami kebutuhan, rute, dan tantangan lapangan.</p></div></div>
+        <div class="process-step"><div class="step-num">2</div><div class="step-body"><h4>Penyusunan Rencana Logistik</h4><p>Pembuatan detailed logistics plan mencakup jadwal pengiriman, moda transportasi, dan alokasi sumber daya.</p></div></div>
+        <div class="process-step"><div class="step-num">3</div><div class="step-body"><h4>Eksekusi &amp; Koordinasi</h4><p>Pelaksanaan pengiriman sesuai jadwal dengan koordinasi real-time antara tim lapangan dan klien.</p></div></div>
+        <div class="process-step"><div class="step-num">4</div><div class="step-body"><h4>Monitoring &amp; Pelaporan</h4><p>Pemantauan progres harian dan pelaporan berkala kepada stakeholder proyek.</p></div></div>
+        <div class="process-step"><div class="step-num">5</div><div class="step-body"><h4>Project Closing</h4><p>Evaluasi akhir proyek, dokumentasi lengkap, dan penyerahan laporan final logistik.</p></div></div>
+      </div>
+    </div>
+    <div class="cta-strip"><h2>Punya Proyek yang Membutuhkan Logistik Khusus?</h2><p>Konsultasikan kebutuhan transportasi proyek Anda dengan tim spesialis kami sekarang.</p><a onclick="showPage('kontak')">Hubungi Kami</a></div>
+  </div>
+
+  <!-- ==================== TRANSPORTASI ALAT BERAT ==================== -->
+  <div class="page" id="page-alatberat">
+    <div class="breadcrumb"><a onclick="showPage('home')">Beranda</a><span>›</span>Layanan Kami<span>›</span>Transportasi Alat Berat</div>
+    <div class="inner-hero">
+      <div class="service-hero-icon"><i class="fa-solid fa-tractor"></i></div>
+      <h1>Transportasi Alat Berat</h1>
+      <p>Pengangkutan alat berat dan over-dimensional cargo dengan kendaraan khusus berstandar keselamatan tertinggi.</p>
+    </div>
+    <div class="inner-content">
+      <img src="gambar/alatberat.png" alt="Alat Berat">
+      <h2>Spesialis Pengiriman Alat Berat</h2>
+      <p>Pengiriman alat berat memerlukan keahlian, peralatan, dan perencanaan khusus yang tidak dimiliki oleh semua perusahaan logistik.  Sinergi Wahana Logistik memiliki pengalaman dan kapabilitas untuk menangani pengiriman alat berat berbagai jenis — dari excavator, bulldozer, crane, hingga genset berskala besar.</p>
+      <p>Kami mengoperasikan kendaraan lowboy, flatbed, dan modular transporter yang dilengkapi dengan sistem keselamatan berlapis. Setiap pengiriman alat berat didahului dengan survey rute dan izin angkut yang lengkap untuk memastikan keselamatan di perjalanan.</p>
+      <div class="feature-list">
+        <div class="feature-item"><i class="fa-solid fa-truck-ramp-box"></i><div><h4>Armada Lowboy &amp; Flatbed</h4><p>Kendaraan khusus pengangkut alat berat dengan kapasitas hingga 100 ton lebih.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-map-marked-alt"></i><div><h4>Survey Rute Khusus</h4><p>Tim surveyor berpengalaman meninjau rute sebelum pengiriman untuk keamanan optimal.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-file-invoice"></i><div><h4>Izin Angkut Resmi</h4><p>Pengurusan STTPP dan izin angkut over-dimensional dari instansi terkait.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-user-shield"></i><div><h4>Pilot Car &amp; Eskort</h4><p>Kendaraan pengawal pilot car disediakan untuk memastikan keamanan selama perjalanan.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-weight-hanging"></i><div><h4>Loading &amp; Lashing Profesional</h4><p>Proses pemuatan dan pengikatan alat berat oleh tim rigger bersertifikat.</p></div></div>
+        <div class="feature-item"><i class="fa-solid fa-umbrella"></i><div><h4>Asuransi Komprehensif</h4><p>Perlindungan asuransi penuh selama proses pengiriman dari asal hingga tujuan.</p></div></div>
+      </div>
+      <h2>Jenis Alat Berat yang Kami Tangani</h2>
+      <div class="scope-grid">
+        <div class="scope-item"><i class="fa-solid fa-tractor"></i><span>Excavator</span></div>
+        <div class="scope-item"><i class="fa-solid fa-tractor"></i><span>Bulldozer</span></div>
+        <div class="scope-item"><i class="fa-solid fa-tractor"></i><span>Motor Grader</span></div>
+        <div class="scope-item"><i class="fa-solid fa-tractor"></i><span>Crane</span></div>
+        <div class="scope-item"><i class="fa-solid fa-industry"></i><span>Genset &amp; Transformer</span></div>
+        <div class="scope-item"><i class="fa-solid fa-gear"></i><span>Mesin Industri</span></div>
+      </div>
+      <div class="highlight-box">
+        <h3><i class="fa-solid fa-triangle-exclamation" style="color:#f57c00;margin-right:10px"></i>Standar Keselamatan Pengiriman Alat Berat</h3>
+        <ul>
+          <li>Checklist keselamatan wajib sebelum, selama, dan setelah perjalanan</li>
+          <li>Pengemudi terlatih khusus untuk kendaraan over-dimensional</li>
+          <li>Koordinasi dengan Dinas Perhubungan dan kepolisian setempat</li>
+          <li>Jam operasional pengiriman sesuai regulasi jalan yang berlaku</li>
+          <li>Dokumentasi foto dan video seluruh proses loading hingga delivery</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta-strip"><h2>Butuh Kirim Alat Berat?</h2><p>Tim spesialis alat berat kami siap membantu Anda. Hubungi kami untuk konsultasi dan penawaran.</p><a onclick="showPage('kontak')">Hubungi Kami</a></div>
+  </div>
+
+  <!-- ==================== HALAMAN ARTIKEL ==================== -->
+  <div class="page" id="page-artikel">
+    <div class="breadcrumb"><a onclick="showPage('home')">Beranda</a><span>›</span>Artikel &amp; Berita</div>
+    <div class="inner-hero"><h1>Artikel &amp; Berita</h1><p>Informasi terkini seputar dunia logistik, industri, dan perkembangan  Sinergi Wahana Logistik.</p></div>
+    <div class="inner-content">
+      <div class="article-grid" id="articleGridFull" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== KONTAK ==================== -->
+  <div class="page" id="page-kontak">
+  <div class="breadcrumb">
+    <a onclick="showPage('home')">Beranda</a>
+    <span>›</span>Hubungi Kami
+  </div>
+
+  <div class="inner-hero">
+    <h1>Hubungi Kami</h1>
+    <p>Kami siap membantu kebutuhan logistik bisnis Anda. Jangan ragu untuk menghubungi kami.</p>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-info-box">
+      <h2>Informasi Kontak</h2>
+
+      <div class="info-item">
+        <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div>
+          <h4>Alamat Kantor</h4>
+          <p>Jl. Sungai Saddang Baru No.002, RW.08,<br>
+          Balla Parang, Kec. Rappocini, Kota Makassar,<br>
+          Sulawesi Selatan 90222</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <div>
+          <h4>WhatsApp</h4>
+          <p>
+            <a href="https://api.whatsapp.com/send?phone=6282175675734&text=Hallo%20Sinergi%20Wahana%20Logistik."
+               target="_blank"
+               style="color:#f57c00;">
+              +62 821-7567-5734
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="icon"><i class="fa-solid fa-envelope"></i></div>
+        <div>
+          <h4>Email</h4>
+          <p>
+            <a href="mailto:sinergiwahanalogistik@gmail.com"
+               style="color:#f57c00;">
+              sinergiwahanalogistik@gmail.com
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- ✅  Google Maps Embed yang benar -->
+      <div class="map-wrap" style="margin-top:30px;">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3973.4!2d119.4355473!3d-5.1490875!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dbee304054ffd85%3A0x3ccbd6b1c762050b!2sCV%20Sinergi%20Wahana%20Persada!5e0!3m2!1sid!2sid!4v1"
+          width="100%"
+          height="350"
+          style="border:0; border-radius:12px;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="gambar/logologistik.png" alt="Logo">
+        <p> Sinergi Wahana Logistik — perusahaan logistik terintegrasi yang melayani trucking, distribusi, transportasi laut, udara, darat, pergudangan, serta proyek dan alat berat di seluruh Indonesia.</p>
+        <div class="contact-line"><i class="fa-solid fa-location-dot"></i> Jl. Sungai Saddang Baru No.002, RW.08, Balla Parang, Kec. Rappocini, Kota Makassar, Sulawesi Selatan 90222</div>
+        <div class="contact-line"><i class="fa-solid fa-phone"></i> +62 821-7567-5734</div>
+        <div class="contact-line"><i class="fa-solid fa-envelope"></i> sinergiwahanalogistik@gmail.com</div>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan Kami</h4>
+        <a onclick="showPage('trucking')">Trucking &amp; Distribusi</a>
+        <a onclick="showPage('domestik')">Pengiriman Domestik</a>
+        <a onclick="showPage('laut')">Transportasi Laut</a>
+        <a onclick="showPage('udara')">Transportasi Udara</a>
+        <a onclick="showPage('darat')">Transportasi Darat</a>
+        <a onclick="showPage('warehousing')">Solusi Pergudangan</a>
+        <a onclick="showPage('proyek')">Transportasi Proyek</a>
+        <a onclick="showPage('alatberat')">Transportasi Alat Berat</a>
+      </div>
+      <div class="footer-col">
+        <h4>Tentang Kami</h4>
+        <a onclick="showPage('company')">Profil Perusahaan</a>
+        <a onclick="showPage('visi-misi')">Visi &amp; Misi</a>
+        <a onclick="showPage('keunggulan')">Keunggulan Kami</a>
+        <a onclick="showPage('industri')">Industri Utama</a>
+        <a onclick="showPage('artikel')">Artikel &amp; Berita</a>
+        <a onclick="showPage('kontak')">Hubungi Kami</a>
+      </div>
+    </div>
+    <div class="footer-bottom">Hak Cipta &copy; CV Sinergi Logistik. Seluruh Hak Dilindungi.</div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a class="wa-float" href="https://api.whatsapp.com/send?phone=6282175675734&text=Hallo+CV+Sinergi+Logistik." target="_blank" title="Chat WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- ==================== MODAL ARTIKEL ==================== -->
+  <div class="modal-overlay" id="articleModal" onclick="closeArticleModal(event)">
+    <div class="modal-box">
+      <img id="modalImg" class="modal-img" src="" alt="">
+      <div class="modal-body">
+        <div class="modal-meta">
+          <p class="modal-date"><i class="fa-regular fa-calendar"></i> <span id="modalDate"></span></p>
+          <span class="modal-tag" id="modalTag"></span>
+        </div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalContent"></p>
+        <p id="modalContent2"></p>
+        <div class="modal-divider"></div>
+        <div class="modal-footer">
+          <button class="btn-modal-close" onclick="closeArticleModal()"><i class="fa-solid fa-xmark"></i> Tutup</button>
+          <a class="btn-modal-wa" href="https://api.whatsapp.com/send?phone=6282175675734&text=Hallo+CV+Sinergi+Logistik,+saya+ingin+bertanya+lebih+lanjut." target="_blank"><i class="fa-brands fa-whatsapp"></i> Hubungi Kami</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const navHome = document.getElementById('nav-home');
+      if (navHome) navHome.classList.toggle('active-nav', pageId === 'home');
+    }
+
+    const artikelData = [
+      {
+        img: "https://sinergitranslogistik.id/foto_banner/1205301805_gg.webp",
+        date: "27 Juli 2025", tag: "Layanan",
+        title: "Layanan yang Disesuaikan dengan Kebutuhan Anda",
+        content: " Sinergi Wahana Logistik hadir dengan solusi logistik yang sepenuhnya disesuaikan dengan kebutuhan unik setiap klien. Kami menawarkan paket layanan fleksibel mulai dari trucking, pergudangan, hingga manajemen rantai pasok penuh. Tim konsultan kami siap membantu merancang strategi distribusi terbaik untuk mendukung pertumbuhan bisnis Anda.",
+        content2: "Dengan pengalaman lebih dari 5 tahun dan jaringan distribusi nasional yang luas, kami memahami bahwa setiap bisnis memiliki tantangan dan kebutuhan yang berbeda. Kami tidak menawarkan solusi generik — melainkan pendekatan yang benar-benar disesuaikan untuk mencapai efisiensi optimal."
+      },
+      {
+        img: "https://sinergitranslogistik.id/foto_banner/358103344_cca.webp",
+        date: "27 Juli 2025", tag: "Kargo",
+        title: "Solusi Pengiriman Kargo Bernilai Tinggi",
+        content: "Pengiriman kargo bernilai tinggi memerlukan penanganan khusus dengan protokol keamanan ketat.  Sinergi Wahana Logistik bersertifikat TAPA (Transported Asset Protection Association), memastikan standar keamanan internasional diterapkan di setiap tahap pengiriman.",
+        content2: "Dari asuransi kargo komprehensif hingga pelacakan GPS real-time 24 jam, kami memberikan ketenangan pikiran bahwa aset berharga Anda terlindungi sepenuhnya. Tim pengemudi terlatih dan berpengalaman kami menangani setiap kargo dengan presisi dan dedikasi tinggi."
+      },
+      {
+        img: "https://sinergitranslogistik.id/foto_banner/1020659646_apa-itu-pengiriman-kargo.webp",
+        date: "27 Juli 2025", tag: "Industri",
+        title: "Efisiensi dan Keandalan dalam Dunia Logistik",
+        content: "Efisiensi logistik adalah kunci daya saing bisnis modern. Dengan sistem WMS terintegrasi dan armada kendaraan modern,  Sinergi Wahana Logistik terus berinovasi dalam menghadirkan distribusi yang lebih cepat, akurat, dan hemat biaya bagi klien kami.",
+        content2: "Kami telah membuktikan komitmen ini selama lebih dari 5 tahun, melayani berbagai sektor industri strategis di seluruh Indonesia dengan tingkat kepuasan pelanggan yang konsisten tinggi."
+      },
+    ];
+
+    function buatKartuArtikel(a, i) {
+      return `<div class="article-card">
+        <img src="${a.img}" alt="${a.title}" loading="lazy">
+        <div class="article-card-body">
+          <div class="article-meta">
+            <p class="article-date"><i class="fa-regular fa-calendar"></i> ${a.date}</p>
+            <span class="article-tag">${a.tag}</span>
+          </div>
+          <h3>${a.title}</h3>
+          <button class="btn-read-more" onclick="openArticleModal(${i})">
+            Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>`;
+    }
+
+    function renderArtikel() {
+      const home = document.getElementById('articleGridHome');
+      const full = document.getElementById('articleGridFull');
+      if (home) home.innerHTML = artikelData.slice(0, 3).map((a, i) => buatKartuArtikel(a, i)).join('');
+      if (full) full.innerHTML = artikelData.map((a, i) => buatKartuArtikel(a, i)).join('');
+    }
+
+    function openArticleModal(index) {
+      const a = artikelData[index];
+      if (!a) return;
+      document.getElementById('modalImg').src = a.img;
+      document.getElementById('modalImg').alt = a.title;
+      document.getElementById('modalDate').textContent = a.date;
+      document.getElementById('modalTag').textContent = a.tag;
+      document.getElementById('modalTitle').textContent = a.title;
+      document.getElementById('modalContent').textContent = a.content;
+      document.getElementById('modalContent2').textContent = a.content2;
+      document.getElementById('articleModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeArticleModal(event) {
+      if (!event || event.target === document.getElementById('articleModal')) {
+        document.getElementById('articleModal').classList.remove('show');
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeArticleModal();
+    });
+
+    renderArtikel();
+  </script>
+</body>
+</html>
